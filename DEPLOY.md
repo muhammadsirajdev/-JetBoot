@@ -1,6 +1,6 @@
 # Deploy JetBoot on AWS EC2
 
-The result is JetBoot at **https://chat.sirajkazim.tech**, on one server. The portfolio at sirajkazim.tech is not affected.
+The result is JetBoot at **https://jetboot.sirajkazim.tech**, on one server. The portfolio at sirajkazim.tech is not affected.
 
 ## 1. Create the server
 
@@ -22,9 +22,9 @@ The DNS of sirajkazim.tech is managed by Vercel. In the Vercel dashboard open **
 
 | Type | Name | Value |
 |---|---|---|
-| A | `chat` | your Elastic IP |
+| A | `jetboot` | your Elastic IP |
 
-Continue when `nslookup chat.sirajkazim.tech` shows that IP. Until then it shows Vercel's addresses.
+Continue when `nslookup jetboot.sirajkazim.tech` shows that IP. Until then it shows Vercel's addresses.
 
 ## 3. Prepare the server
 
@@ -60,7 +60,7 @@ Run `openssl rand -hex 32` three times for the two passwords and `NEXTAUTH_SECRE
 docker compose -f docker-compose.prod.yml up -d --build
 ```
 
-The first build takes several minutes. Open https://chat.sirajkazim.tech and create your workspace at `/register`. Don't load the demo data here: its passwords are public.
+The first build takes several minutes. Open https://jetboot.sirajkazim.tech and create your workspace at `/register`. Don't load the demo data here: its passwords are public.
 
 ## Everyday commands
 
