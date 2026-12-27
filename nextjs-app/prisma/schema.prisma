@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Organization {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  widgetTheme Json     @default("{}")
+  createdAt   DateTime @default(now())
+
+  users        User[]
+  documents    Document[]
+  chatSessions ChatSession[]
+  invites      Invite[]
+
+  @@map("organizations")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  orgId     String
+  email     String   @unique
+  name      String
+  role      UserRole @default(MEMBER)
+  avatarUrl String?
+  password  String
+  createdAt DateTime @default(now())
+
+  org          Organization  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  chatSessions ChatSession[] @relation("AssignedMember")
+  messages     Message[]
+
+  @@map("users")
+}
+
+model Document {
+  id         String         @id @default(uuid())
+  orgId      String
+  filename   String
+  filePath   String
+  status     DocumentStatus @default(PENDING)
+  uploadedAt DateTime       @default(now())
+
+  org    Organization    @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  chunks DocumentChunk[]
+
+  @@map("documents")
+}
+
+// Prisma can't read or write the vector type, so src/lib/rag/vector-store.ts uses raw SQL.
+model DocumentChunk {
+  id         String                      @id
+  docId      String                      @map("doc_id")
+  orgId      String                      @map("org_id")
+  content    String
+  embedding  Unsupported("vector(1536)")
+  chunkIndex Int                         @map("chunk_index")
+
+  document Document @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@index([docId])
+  @@index([orgId])
+  @@map("document_chunks")
+}
+
+model ChatSession {
+  id                String      @id @default(uuid())
+  orgId             String
+  sessionType       SessionType
+  endUserIdentifier String
+  assignedMemberId  String?
+  startedAt         DateTime    @default(now())
+  endedAt           DateTime?
+
+  org            Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  assignedMember User?        @relation("AssignedMember", fields: [assignedMemberId], references: [id])
+  messages       Message[]
+
+  @@map("chat_sessions")
+}
+
+model Message {
+  id         String     @id @default(uuid())
+  sessionId  String
+  senderType SenderType
+  senderId   String?
+  content    String
+  createdAt  DateTime   @default(now())
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sender  User?       @relation(fields: [senderId], references: [id])
+
+  @@map("messages")
+}
+
+model Invite {
+  id        String    @id @default(uuid())
+  orgId     String    @map("org_id")
+  email     String
+  token     String    @unique
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  org Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@map("invites")
+}
+
+enum UserRole {
+  OWNER
+  MEMBER
+}
+
+enum DocumentStatus {
+  PENDING
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum SessionType {
+  BOT
+  LIVE
+}
+
+enum SenderType {
+  END_USER
+  BOT
+  MEMBER
+}

@@ -1,0 +1,135 @@
+# Everything JetBoot needs on one server. See DEPLOY.md.
+# Only Caddy is reachable from the internet; the other services have no open ports.
+name: jetboot
+
+x-app: &app
+  image: jetboot-app
+  restart: unless-stopped
+  init: true
+  environment: &app-env
+    DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set it in .env}@postgres:5432/saas_chatbot
+    REDIS_URL: redis://:${REDIS_PASSWORD:?set it in .env}@redis:6379
+    KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?set it in .env}
+    NEXT_PUBLIC_APP_URL: https://${DOMAIN:?set it in .env}
+    CHAT_REJOIN_MINUTES: ${CHAT_REJOIN_MINUTES:-20}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:?set it in .env}
+    OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    AWS_REGION: ${AWS_REGION:?set it in .env}
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:?set it in .env}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?set it in .env}
+    AWS_S3_BUCKET: ${AWS_S3_BUCKET:?set it in .env}
+  logging: &logging
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  caddy: # HTTPS, with certificates fetched and renewed automatically
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    logging: *logging
+
+  app:
+    <<: *app
+    build:
+      context: ./nextjs-app
+      args:
+        NEXT_PUBLIC_APP_URL: https://${DOMAIN}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  worker:
+    <<: *app
+    command: ["node", "--import", "tsx", "worker.ts"]
+    depends_on:
+      app: { condition: service_healthy }
+
+  migrate: # creates or updates the database tables, then exits
+    <<: *app
+    command: ["npx", "prisma", "migrate", "deploy"]
+    restart: "no"
+    pull_policy: never # built by the app service
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: saas_chatbot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d saas_chatbot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes: [redis_data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    restart: unless-stopped
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx128m
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_logs:/var/lib/zookeeper/log
+    logging: *logging
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    restart: unless-stopped
+    depends_on: [zookeeper]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes: [kafka_data:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "KAFKA_HEAP_OPTS=-Xmx128m kafka-topics --bootstrap-server kafka:29092 --list"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
+    logging: *logging
+
+volumes:
+  caddy_data:
+  pg_data:
+  redis_data:
+  zookeeper_data:
+  zookeeper_logs:
+  kafka_data:

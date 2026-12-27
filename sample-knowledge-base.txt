@@ -1,0 +1,146 @@
+TechNova SaaS Platform — Knowledge Base
+========================================
+
+## About TechNova
+
+TechNova is a cloud-based project management and team collaboration platform designed for software teams. Founded in 2021, TechNova serves over 12,000 companies worldwide ranging from startups to Fortune 500 enterprises.
+
+## Pricing Plans
+
+Starter Plan — $0/month
+- Up to 5 team members
+- 3 active projects
+- 2 GB storage
+- Community support only
+- Best for: Freelancers and small teams getting started
+
+Growth Plan — $29/month per team
+- Up to 25 team members
+- Unlimited projects
+- 50 GB storage
+- Priority email support (response within 24 hours)
+- Integrations: Slack, GitHub, Jira
+- Best for: Growing startups
+
+Business Plan — $99/month per team
+- Unlimited team members
+- Unlimited projects
+- 500 GB storage
+- 24/7 live chat and phone support
+- Advanced analytics and reporting
+- SSO (Single Sign-On) support
+- Custom integrations via API
+- Best for: Mid-size businesses
+
+Enterprise Plan — Custom pricing
+- Everything in Business
+- Dedicated account manager
+- Custom SLA (99.99% uptime guarantee)
+- On-premise deployment option
+- HIPAA and SOC 2 Type II compliance
+- White-label options available
+- Best for: Large enterprises with compliance requirements
+
+## Free Trial
+
+All paid plans include a 14-day free trial with no credit card required. After the trial, you can choose a plan or downgrade to Starter for free.
+
+## Billing and Payments
+
+- Billing is monthly by default. Annual billing gives a 20% discount.
+- Accepted payment methods: Visa, Mastercard, American Express, PayPal, wire transfer (Enterprise only).
+- Invoices are emailed on the 1st of each billing cycle.
+- You can upgrade or downgrade your plan at any time from the Billing settings.
+- Refunds are available within 7 days of the first charge on a new paid plan.
+
+## Cancellation Policy
+
+- You can cancel anytime from Settings > Billing > Cancel Subscription.
+- After cancellation, your account remains active until the end of the current billing period.
+- Your data is retained for 30 days after cancellation, after which it is permanently deleted.
+- To export your data before cancellation, go to Settings > Export Data.
+
+## Features Overview
+
+Project Management:
+- Kanban boards, Gantt charts, and list views
+- Task dependencies and milestones
+- Time tracking built-in
+- Recurring tasks
+
+Collaboration:
+- Real-time document editing
+- Threaded comments on tasks
+- @mentions and notifications
+- Video call integration (Zoom, Google Meet)
+
+Automation:
+- No-code workflow automation
+- Trigger-based rules (e.g., auto-assign tasks, send reminders)
+- 200+ pre-built templates
+
+Reporting:
+- Team workload reports
+- Sprint velocity tracking
+- Custom dashboards
+- Export to CSV, PDF, Excel
+
+## Integrations
+
+TechNova integrates with over 100 tools including:
+- Communication: Slack, Microsoft Teams, Discord
+- Version control: GitHub, GitLab, Bitbucket
+- CI/CD: Jenkins, CircleCI, GitHub Actions
+- Cloud storage: Google Drive, Dropbox, OneDrive
+- CRM: Salesforce, HubSpot
+- Time tracking: Harvest, Toggl
+
+Custom integrations are available via our REST API and Webhooks on the Business and Enterprise plans.
+
+## Security
+
+- All data is encrypted at rest (AES-256) and in transit (TLS 1.3).
+- Two-factor authentication (2FA) is available on all plans.
+- SOC 2 Type II certified.
+- GDPR compliant with data residency options in US, EU, and Asia-Pacific.
+- Role-based access control (RBAC) with custom permission levels.
+- Audit logs available on Business and Enterprise plans.
+
+## Support
+
+Starter Plan: Community forum only (forum.technova.io)
+Growth Plan: Email support — support@technova.io — response within 24 hours
+Business Plan: 24/7 live chat + phone: +1-800-TECHNOVA
+Enterprise Plan: Dedicated account manager + emergency hotline
+
+Average first response times:
+- Live chat: under 3 minutes
+- Email: under 12 hours
+- Phone: under 2 minutes
+
+## Getting Started
+
+1. Sign up at app.technova.io
+2. Create your workspace and invite teammates
+3. Import existing projects from Jira, Asana, or Trello (one-click import)
+4. Choose a template or start from scratch
+5. Connect your tools via the Integrations page
+
+Onboarding webinars are held every Tuesday and Thursday at 2pm EST. Register at technova.io/webinars.
+
+## Frequently Asked Questions
+
+Q: Can I switch plans mid-month?
+A: Yes. Upgrades are prorated immediately. Downgrades take effect at the next billing cycle.
+
+Q: Is there a limit on storage for the Enterprise plan?
+A: Enterprise plans have no storage limits. Storage is unlimited.
+
+Q: Can I have multiple workspaces under one account?
+A: Yes. Each workspace is billed separately. You can switch between workspaces from the top navigation.
+
+Q: Does TechNova work offline?
+A: TechNova has limited offline support via the desktop app. Changes sync automatically when you reconnect.
+
+Q: Can I import data from Asana or Trello?
+A: Yes. Go to Settings > Import and select your tool. The import is free and takes under 5 minutes for most teams.

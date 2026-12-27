@@ -1,0 +1,8 @@
+node_modules
+.next
+.env*
+uploads
+src/generated
+*.tsbuildinfo
+Dockerfile
+.dockerignore

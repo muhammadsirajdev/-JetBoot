@@ -1,0 +1,29 @@
+# Environment variables — never commit real secrets
+.env
+.env.local
+.env.*.local
+
+# Next.js
+nextjs-app/.next/
+nextjs-app/out/
+nextjs-app/node_modules/
+nextjs-app/.env
+nextjs-app/.env.local
+
+# Uploaded knowledge-base files (user data)
+nextjs-app/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker volumes (if mounted locally)
+postgres-data/
+redis-data/
+
+# Database backups (scripts/backup.sh)
+backups/
