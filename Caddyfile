@@ -1,4 +1,10 @@
 {$DOMAIN} {
 	encode gzip
+
+	# JetBoot doesn't use Next.js image resizing, and Next 16.2.7 has critical holes in it
+	# (GHSA-2xp9-vwfh-vxw4, GHSA-2464-fhr4-w9xw). Keep it closed until Next.js is updated.
+	@images path /_next/image /_next/image/*
+	respond @images 404
+
 	reverse_proxy app:3000
 }
