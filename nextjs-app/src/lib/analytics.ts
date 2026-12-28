@@ -14,7 +14,7 @@ async function startOfRange(days: number, timeZone: string): Promise<Date> {
   return row.start;
 }
 
-export async function getSummary(orgId: string, from: Date, to?: Date) {
+async function getSummary(orgId: string, from: Date, to?: Date) {
   const startedAt = { gte: from, lt: to };
   const [ai, team, messages] = await Promise.all([
     db.chatSession.count({ where: { orgId, sessionType: "BOT", startedAt } }),

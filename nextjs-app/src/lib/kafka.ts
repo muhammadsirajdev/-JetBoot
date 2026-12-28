@@ -5,7 +5,7 @@ const kafka = new Kafka({
   brokers: [process.env.KAFKA_BOOTSTRAP_SERVERS ?? "localhost:9092"],
 });
 
-export const producer = kafka.producer();
+const producer = kafka.producer();
 
 let connected = false;
 

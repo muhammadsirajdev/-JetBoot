@@ -91,10 +91,10 @@ export async function generateAnswer(orgName: string, chunks: string[], question
   return reply;
 }
 
-export const offTopicReply = (orgName: string) =>
+const offTopicReply = (orgName: string) =>
   `Sorry, I'm not made for that purpose. I can only help with questions about ${orgName}. Is there anything about ${orgName} you'd like to know?`;
 
-export const notInDocumentsReply = (orgName: string) =>
+const notInDocumentsReply = (orgName: string) =>
   `Sorry, I don't have that information about ${orgName}. You can ask a person in the "Talk to the team" tab.`;
 
 export async function generateFaqs(chunks: string[], count: number): Promise<Faq[]> {

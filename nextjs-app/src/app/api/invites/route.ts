@@ -6,20 +6,6 @@ import { randomBytes } from "crypto";
 
 const inviteSchema = z.object({ email: z.email() });
 
-export async function GET() {
-  const session = await getSession();
-  if (!session || session.role !== "OWNER") {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  }
-
-  const invites = await db.invite.findMany({
-    where: { orgId: session.orgId, usedAt: null, expiresAt: { gt: new Date() } },
-    orderBy: { createdAt: "desc" },
-  });
-
-  return NextResponse.json(invites);
-}
-
 export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session || session.role !== "OWNER") {

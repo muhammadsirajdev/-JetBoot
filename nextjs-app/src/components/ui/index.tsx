@@ -33,7 +33,7 @@ export function ButtonLink({ variant, size, className, ...props }: ComponentProp
 
 // ── Forms ──────────────────────────────────────────────────────
 
-export const inputClass =
+const inputClass =
   "w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-faint transition-colors hover:border-faint focus:border-focus focus:outline-2 focus:-outline-offset-1 focus:outline-focus disabled:opacity-60";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
